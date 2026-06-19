@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The Reinvention Collective: A Free Guide for Reinventing After 40</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,900;1,500;1,600&family=Inter:wght@400;500;600;700&display=swap');
+
+  :root{
+    --ivory: #F7F1E4;
+    --ivory-deep: #EEE3CE;
+    --ink: #1C1712;
+    --ink-soft: #4A4038;
+    --stone: #8C8170;
+    --oxblood: #6E2430;
+    --brass: #B08A4E;
+    --rule: #D9CDB2;
+    --max: 760px;
+  }
+  *{ box-sizing: border-box; }
+  html{ scroll-behavior: smooth; }
+  body{ margin:0; background: var(--ivory); color: var(--ink); font-family:'Inter',sans-serif; -webkit-font-smoothing:antialiased; line-height:1.6; }
+  a{ color:inherit; text-decoration:none; }
+  button{ font-family:inherit; border:none; background:none; cursor:pointer; }
+  a:focus-visible, button:focus-visible, input:focus-visible{ outline:2px solid var(--oxblood); outline-offset:3px; border-radius:2px; }
+
+  /* masthead */
+  .masthead{ padding:72px 28px 44px; text-align:center; opacity:0; transform:translateY(10px); animation: riseIn 1s ease .15s forwards; }
+  @keyframes riseIn{ to{ opacity:1; transform:translateY(0); } }
+  .rule{ height:1px; background:var(--rule); max-width:var(--max); margin:0 auto; }
+  .wordmark{ font-family:'Playfair Display',serif; font-weight:900; font-size:clamp(34px,7vw,60px); letter-spacing:-0.01em; line-height:1.05; margin:0 0 22px; }
+  .masthead-sub{ font-family:'Playfair Display',serif; font-style:italic; font-weight:500; font-size:clamp(14px,2.2vw,18px); color:var(--ink-soft); margin:0 0 30px; }
+  .byline{ font-size:11px; letter-spacing:.18em; text-transform:uppercase; color:var(--oxblood); font-weight:700; }
+
+  /* intro */
+  .intro{ padding:52px 28px 8px; }
+  .intro p{ font-family:'Playfair Display',serif; font-size:clamp(16px,2.3vw,20px); line-height:1.6; max-width:620px; margin:0 auto; }
+  .intro p::first-letter{ font-weight:900; font-size:3.3em; float:left; line-height:.78; padding-right:10px; color:var(--oxblood); }
+
+  /* contents */
+  .contents{ padding:46px 28px 12px; }
+  .contents-list{ list-style:none; margin:0 auto; padding:0; max-width:480px; }
+  .contents-list li{ display:flex; gap:14px; align-items:baseline; padding:11px 0; border-bottom:1px solid var(--rule); font-size:13px; }
+  .contents-list li:first-child{ border-top:1px solid var(--rule); }
+  .contents-list a{ display:flex; gap:14px; width:100%; }
+  .contents-list .c-num{ font-family:'Playfair Display',serif; font-style:italic; color:var(--oxblood); flex:0 0 24px; }
+  .contents-list .c-label{ letter-spacing:.03em; color:var(--ink-soft); transition:color .2s; }
+  .contents-list a:hover .c-label{ color:var(--oxblood); }
+
+  /* section shell */
+  section.block{ padding:76px 28px 30px; border-top:1px solid var(--rule); }
+  .block-inner{ max-width:var(--max); margin:0 auto; }
+  .eyebrow{ font-size:11px; font-weight:700; letter-spacing:.2em; text-transform:uppercase; color:var(--oxblood); margin:0 0 16px; }
+  h2.section-title{ font-family:'Playfair Display',serif; font-weight:700; font-size:clamp(26px,4.4vw,38px); line-height:1.14; margin:0 0 12px; max-width:600px; }
+  .section-sub{ font-family:'Playfair Display',serif; font-style:italic; font-weight:500; color:var(--ink-soft); font-size:clamp(14px,1.9vw,16px); max-width:540px; margin:0 0 36px; }
+  .reveal-on-scroll{ opacity:0; transform:translateY(18px); transition:opacity .7s ease, transform .7s ease; }
+  .reveal-on-scroll.is-visible{ opacity:1; transform:translateY(0); }
+
+  /* === DOORS (Signs) === */
+  .road-inner{ max-width:var(--max); margin:0 auto; }
+  .door-step{ display:flex; gap:20px; opacity:0; transform:translateY(18px); transition:opacity .7s ease, transform .7s ease; }
+  .door-step.is-visible{ opacity:1; transform:translateY(0); }
+  .marker-col{ flex:0 0 40px; display:flex; flex-direction:column; align-items:center; position:relative; }
+  .marker-col::before{ content:''; position:absolute; top:0; bottom:0; left:50%; border-left:2px dashed var(--rule); }
+  .door-step:first-child .marker-col::before{ top:20px; }
+  .door-step:last-child .marker-col::before{ bottom:20px; }
+  .marker-circle{ width:36px; height:36px; border-radius:50%; background:var(--ivory); border:1.5px solid var(--oxblood); display:flex; align-items:center; justify-content:center; font-family:'Playfair Display',serif; font-weight:700; font-style:italic; color:var(--oxblood); font-size:13px; position:relative; z-index:1; flex-shrink:0; }
+  .marker-circle.is-done{ background:var(--oxblood); color:var(--ivory); }
+  .door-card-wrap{ flex:1; padding-bottom:44px; }
+  .door-eyebrow{ display:block; font-size:10px; font-weight:700; letter-spacing:.16em; text-transform:uppercase; margin-bottom:10px; }
+  .door-card{ position:relative; perspective:1400px; min-height:140px; }
+  .door{ position:absolute; inset:0; width:100%; text-align:left; background:var(--oxblood); border-radius:10px 10px 4px 4px; padding:22px; color:var(--ivory); transform-origin:left center; transform:rotateY(0deg); transition:transform .75s cubic-bezier(.4,0,.2,1); backface-visibility:hidden; z-index:2; }
+  .door::before{ content:''; position:absolute; top:12px; bottom:12px; left:12px; right:12px; border:1px solid rgba(247,241,228,.22); border-radius:6px; pointer-events:none; }
+  .door::after{ content:''; position:absolute; right:20px; top:50%; width:7px; height:7px; border-radius:50%; background:var(--brass); transform:translateY(-50%); }
+  .door.is-open{ transform:rotateY(-100deg); }
+  .door .door-eyebrow{ color:var(--brass); }
+  .door-phrase{ font-family:'Playfair Display',serif; font-size:17px; font-weight:600; line-height:1.4; display:block; margin-bottom:10px; }
+  .door-hint{ font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:rgba(247,241,228,.7); }
+  .door-reveal{ position:relative; background:var(--ivory-deep); border:1px solid var(--rule); border-radius:10px 10px 4px 4px; padding:22px; min-height:140px; }
+  .door-reveal .door-eyebrow{ color:var(--oxblood); }
+  .door-word{ font-family:'Playfair Display',serif; font-weight:800; font-size:24px; display:block; margin-bottom:8px; color:var(--ink); }
+  .door-def{ font-family:'Playfair Display',serif; font-style:italic; font-size:14.5px; color:var(--ink-soft); line-height:1.55; margin:0; max-width:440px; }
+  @media (max-width:560px){ .door, .door-reveal{ padding:16px; } .door-word{ font-size:20px; } }
+
+  /* === ACCORDION (Shift) === */
+  .accordion{ border-top:1px solid var(--rule); }
+  .acc-row{ border-bottom:1px solid var(--rule); }
+  .acc-header{ width:100%; display:flex; align-items:center; gap:16px; padding:24px 4px; text-align:left; }
+  .acc-num{ font-family:'Playfair Display',serif; font-style:italic; color:var(--oxblood); font-size:14px; flex:0 0 22px; }
+  .acc-word{ font-family:'Playfair Display',serif; font-weight:700; font-size:21px; flex:1; }
+  .acc-icon{ font-size:20px; color:var(--oxblood); font-weight:400; flex:0 0 20px; text-align:center; transition: transform .3s ease; }
+  .acc-panel{ max-height:0; overflow:hidden; transition:max-height .5s ease; }
+  .acc-panel-inner{ padding:0 4px 26px 42px; }
+  .acc-def{ font-family:'Playfair Display',serif; font-style:italic; font-size:15.5px; color:var(--ink-soft); line-height:1.6; max-width:480px; margin:0; }
+
+  /* === FLIP CARDS (Words) === */
+  .flip-grid{ display:grid; grid-template-columns:1fr 1fr; gap:18px; }
+  .flip-card{ perspective:1100px; height:142px; padding:0; }
+  .flip-inner{ position:relative; width:100%; height:100%; transition:transform .6s; transform-style:preserve-3d; }
+  .flip-card.is-flipped .flip-inner{ transform:rotateY(180deg); }
+  .flip-front, .flip-back{ position:absolute; inset:0; backface-visibility:hidden; border-radius:8px; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:14px; text-align:center; }
+  .flip-front{ background:var(--oxblood); color:var(--ivory); }
+  .flip-back{ background:var(--ivory-deep); border:1px solid var(--rule); color:var(--ink); transform:rotateY(180deg); }
+  .flip-word{ font-family:'Playfair Display',serif; font-weight:700; font-size:16px; letter-spacing:.03em; margin-bottom:8px; }
+  .flip-tap{ font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:rgba(247,241,228,.7); }
+  .flip-def{ font-family:'Playfair Display',serif; font-style:italic; font-size:13.5px; line-height:1.45; margin:0; color:var(--ink-soft); }
+  @media (max-width:560px){ .flip-grid{ grid-template-columns:1fr; } }
+
+  /* === TOGGLE SWITCH (Quiet Correction) === */
+  .switch-row{ display:flex; align-items:flex-start; gap:18px; padding:26px 0; border-top:1px solid var(--rule); }
+  .switch-row:last-child{ border-bottom:1px solid var(--rule); }
+  .switch{ position:relative; display:inline-block; flex-shrink:0; margin-top:4px; }
+  .switch input{ position:absolute; opacity:0; width:1px; height:1px; }
+  .switch-track{ display:block; width:46px; height:26px; background:var(--rule); border-radius:999px; position:relative; transition:background .25s ease; }
+  .switch-thumb{ position:absolute; top:3px; left:3px; width:20px; height:20px; border-radius:50%; background:var(--ivory); box-shadow:0 1px 3px rgba(0,0,0,.25); transition:transform .25s ease; }
+  .switch input:checked + .switch-track{ background:var(--oxblood); }
+  .switch input:checked + .switch-track .switch-thumb{ transform:translateX(20px); }
+  .switch-body{ flex:1; }
+  .switch-labels{ display:flex; align-items:baseline; gap:12px; flex-wrap:wrap; margin-bottom:8px; }
+  .old-word{ font-family:'Playfair Display',serif; font-size:19px; color:var(--ink); transition:color .25s ease; }
+  .old-word.is-off{ color:var(--stone); text-decoration:line-through; }
+  .switch-arrow{ color:var(--oxblood); font-size:16px; }
+  .new-word{ font-family:'Playfair Display',serif; font-weight:700; font-size:21px; color:var(--stone); transition:color .25s ease; }
+  .new-word.is-on{ color:var(--oxblood); }
+  .switch-desc{ font-size:14.5px; color:var(--ink-soft); max-width:480px; min-height:22px; }
+
+  /* === STEPPER (The Bridge) === */
+  .stepper-dots{ display:flex; justify-content:center; gap:10px; margin-bottom:36px; flex-wrap:wrap; }
+  .dot{ width:34px; height:34px; border-radius:50%; border:1.5px solid var(--rule); font-family:'Playfair Display',serif; font-weight:700; font-size:13px; color:var(--ink-soft); transition:all .25s ease; }
+  .dot.is-active{ background:var(--oxblood); color:var(--ivory); border-color:var(--oxblood); }
+  .dot.is-seen:not(.is-active){ border-color:var(--oxblood); color:var(--oxblood); }
+  .stepper-panel{ background:var(--ivory-deep); border:1px solid var(--rule); border-radius:14px; padding:36px 28px; text-align:center; max-width:520px; margin:0 auto 28px; transition:opacity .3s ease; }
+  .stepper-panel.is-fading{ opacity:0; }
+  .stepper-from{ font-family:'Playfair Display',serif; font-size:17px; font-style:italic; color:var(--ink-soft); margin:0 0 22px; }
+  .stepper-arrow-down{ color:var(--oxblood); font-size:18px; margin-bottom:18px; }
+  .stepper-nav{ display:flex; justify-content:center; gap:14px; }
+  .step-btn{ font-size:11px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--ink); padding:12px 22px; border:1px solid var(--ink); border-radius:999px; transition:all .2s ease; }
+  .step-btn:hover{ background:var(--ink); color:var(--ivory); }
+  .step-btn:disabled{ opacity:.35; cursor:default; }
+  .step-btn:disabled:hover{ background:none; color:var(--ink); }
+
+  /* invitation */
+  section.invite{ border-top:1px solid var(--rule); padding:80px 28px 100px; text-align:center; }
+  .pull-quote{ font-family:'Playfair Display',serif; font-style:italic; font-weight:600; font-size:clamp(20px,3.8vw,30px); line-height:1.4; max-width:580px; margin:0 auto 30px; }
+  .cta-note{ font-size:13.5px; color:var(--stone); margin-bottom:26px; }
+  .cta-btn{ display:inline-block; font-weight:700; font-size:13px; letter-spacing:.16em; text-transform:uppercase; color:var(--ivory); background:var(--ink); padding:18px 42px; border-radius:999px; transition:background .25s ease, transform .2s ease; }
+  .cta-btn:hover{ background:var(--oxblood); transform:translateY(-1px); }
+
+  footer{ text-align:center; padding:40px 28px 56px; border-top:1px solid var(--rule); }
+  footer .foot-line{ font-family:'Playfair Display',serif; font-style:italic; color:var(--ink-soft); font-size:14px; margin-bottom:14px; }
+  footer .foot-brand{ font-size:10px; letter-spacing:.2em; text-transform:uppercase; color:var(--stone); }
+
+  @media (prefers-reduced-motion: reduce){
+    .masthead{ animation:none; opacity:1; transform:none; }
+    .door-step, .reveal-on-scroll{ opacity:1; transform:none; transition:none; }
+    .door, .flip-inner{ transition:none; }
+    .cta-btn:hover{ transform:none; }
+  }
+</style>
+</head>
+<body>
+
+  <header class="masthead">
+    <h1 class="wordmark">The Reinvention Collective</h1>
+    <p class="masthead-sub">a free guide for reinventing after 40</p>
+    <div class="rule" style="margin-bottom:18px;"></div>
+    <span class="byline">Start your journey here</span>
+  </header>
+
+  <div class="intro">
+    <p>There's a version of you that's been waiting. Not the one who's supposed to slow down after 40. The one who finally has the creative power to step forward, loud and unapologetic. This guide has five short stops: the signs you already feel, the shift already happening in you, the words for what you don't have language for yet, three small corrections, and the bridge to what's next. Work through them in order, or jump straight to whichever one is calling you. Either way, start moving.</p>
+  </div>
+
+  <nav class="contents" aria-label="Contents">
+    <ul class="contents-list">
+      <li><a href="#signs"><span class="c-num">I.</span><span class="c-label">The Signs</span></a></li>
+      <li><a href="#shift"><span class="c-num">II.</span><span class="c-label">The Shift</span></a></li>
+      <li><a href="#words"><span class="c-num">III.</span><span class="c-label">The Words</span></a></li>
+      <li><a href="#correction"><span class="c-num">IV.</span><span class="c-label">The Quiet Correction</span></a></li>
+      <li><a href="#bridge"><span class="c-num">V.</span><span class="c-label">The Bridge</span></a></li>
+    </ul>
+  </nav>
+
+  <!-- I. SIGNS -->
+  <section class="block" id="signs">
+    <div class="block-inner reveal-on-scroll">
+      <p class="eyebrow">I. Recognition</p>
+      <h2 class="section-title">The Signs It's Already Started</h2>
+      <p class="section-sub">Tap whatever's true. You don't need all of them. Three is enough.</p>
+    </div>
+
+    <div class="road-inner">
+      <div class="door-step"><div class="marker-col"><div class="marker-circle" data-marker>I</div></div>
+        <div class="door-card-wrap"><div class="door-card">
+          <button class="door" data-door aria-expanded="false">
+            <span class="door-eyebrow">A sign</span><span class="door-phrase">Is this true for you?</span><span class="door-hint">Tap to open the door &rarr;</span>
+          </button>
+          <div class="door-reveal" data-reveal aria-hidden="true">
+            <span class="door-eyebrow">You might know this feeling</span>
+            <p class="door-def">You've been performing the parts of your story that make sense, and quietly editing out the ones that don't.</p>
+          </div>
+        </div></div>
+      </div>
+      <div class="door-step"><div class="marker-col"><div class="marker-circle" data-marker>II</div></div>
+        <div class="door-card-wrap"><div class="door-card">
+          <button class="door" data-door aria-expanded="false">
+            <span class="door-eyebrow">A sign</span><span class="door-phrase">Is this true for you?</span><span class="door-hint">Tap to open the door &rarr;</span>
+          </button>
+          <div class="door-reveal" data-reveal aria-hidden="true">
+            <span class="door-eyebrow">You might know this feeling</span>
+            <p class="door-def">You're still waiting for the right moment, the right sign, the right permission.</p>
+          </div>
+        </div></div>
+      </div>
+      <div class="door-step"><div class="marker-col"><div class="marker-circle" data-marker>III</div></div>
+        <div class="door-card-wrap"><div class="door-card">
+          <button class="door" data-door aria-expanded="false">
+            <span class="door-eyebrow">A sign</span><span class="door-phrase">Is this true for you?</span><span class="door-hint">Tap to open the door &rarr;</span>
+          </button>
+          <div class="door-reveal" data-reveal aria-hidden="true">
+            <span class="door-eyebrow">You might know this feeling</span>
+            <p class="door-def">You've gotten very good at perfecting something before anyone's allowed to see it.</p>
+          </div>
+        </div></div>
+      </div>
+      <div class="door-step"><div class="marker-col"><div class="marker-circle" data-marker>IV</div></div>
+        <div class="door-card-wrap"><div class="door-card">
+          <button class="door" data-door aria-expanded="false">
+            <span class="door-eyebrow">A sign</span><span class="door-phrase">Is this true for you?</span><span class="door-hint">Tap to open the door &rarr;</span>
+          </button>
+          <div class="door-reveal" data-reveal aria-hidden="true">
+            <span class="door-eyebrow">You might know this feeling</span>
+            <p class="door-def">You catch yourself shrinking in rooms you used to fill.</p>
+          </div>
+        </div></div>
+      </div>
+      <div class="door-step"><div class="marker-col"><div class="marker-circle" data-marker>V</div></div>
+        <div class="door-card-wrap"><div class="door-card">
+          <button class="door" data-door aria-expanded="false">
+            <span class="door-eyebrow">A sign</span><span class="door-phrase">Is this true for you?</span><span class="door-hint">Tap to open the door &rarr;</span>
+          </button>
+          <div class="door-reveal" data-reveal aria-hidden="true">
+            <span class="door-eyebrow">You might know this feeling</span>
+            <p class="door-def">Something keeps tugging at you, a book, a song, a business, a version of you, and it's getting louder, not quieter.</p>
+          </div>
+        </div></div>
+      </div>
+      <div class="door-step"><div class="marker-col"><div class="marker-circle" data-marker>VI</div></div>
+        <div class="door-card-wrap"><div class="door-card">
+          <button class="door" data-door aria-expanded="false">
+            <span class="door-eyebrow">A sign</span><span class="door-phrase">Is this true for you?</span><span class="door-hint">Tap to open the door &rarr;</span>
+          </button>
+          <div class="door-reveal" data-reveal aria-hidden="true">
+            <span class="door-eyebrow">You might know this feeling</span>
+            <p class="door-def">You're tired of pleasing the room instead of telling it the truth.</p>
+          </div>
+        </div></div>
+      </div>
+      <div class="door-step"><div class="marker-col"><div class="marker-circle" data-marker>VII</div></div>
+        <div class="door-card-wrap"><div class="door-card">
+          <button class="door" data-door aria-expanded="false">
+            <span class="door-eyebrow">A sign</span><span class="door-phrase">Is this true for you?</span><span class="door-hint">Tap to open the door &rarr;</span>
+          </button>
+          <div class="door-reveal" data-reveal aria-hidden="true">
+            <span class="door-eyebrow">You might know this feeling</span>
+            <p class="door-def">You know something's true in your body before you have the language for it.</p>
+          </div>
+        </div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- II. THE SHIFT (accordion) -->
+  <section class="block" id="shift">
+    <div class="block-inner reveal-on-scroll">
+      <p class="eyebrow">II. The Framework</p>
+      <h2 class="section-title">Soul. Strategy. Synchronicity.</h2>
+      <p class="section-sub">The only three words you need to hold onto. Tap each to open it.</p>
+
+      <div class="accordion">
+        <div class="acc-row">
+          <button class="acc-header" data-acc aria-expanded="false">
+            <span class="acc-num">I.</span><span class="acc-word">Soul</span><span class="acc-icon">+</span>
+          </button>
+          <div class="acc-panel" data-acc-panel>
+            <div class="acc-panel-inner"><p class="acc-def">Your truest expression. Your original essence, met in presence.</p></div>
+          </div>
+        </div>
+        <div class="acc-row">
+          <button class="acc-header" data-acc aria-expanded="false">
+            <span class="acc-num">II.</span><span class="acc-word">Strategy</span><span class="acc-icon">+</span>
+          </button>
+          <div class="acc-panel" data-acc-panel>
+            <div class="acc-panel-inner"><p class="acc-def">A clear next step for every drop. Internally guided in what to do with what just landed in you.</p></div>
+          </div>
+        </div>
+        <div class="acc-row">
+          <button class="acc-header" data-acc aria-expanded="false">
+            <span class="acc-num">III.</span><span class="acc-word">Synchronicity</span><span class="acc-icon">+</span>
+          </button>
+          <div class="acc-panel" data-acc-panel>
+            <div class="acc-panel-inner"><p class="acc-def">Your awakening, and the events that follow. The unexpected moments that take you by surprise and show you the next step. It's all coming into alignment.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- III. THE WORDS (flip cards) -->
+  <section class="block" id="words">
+    <div class="block-inner reveal-on-scroll">
+      <p class="eyebrow">III. A Small Glossary</p>
+      <h2 class="section-title">Words for What You're Feeling</h2>
+      <p class="section-sub">You may not have had language for this. Tap a card to borrow one of ours.</p>
+
+      <div class="flip-grid">
+        <button class="flip-card" data-flip aria-pressed="false">
+          <div class="flip-inner">
+            <div class="flip-front"><span class="flip-word">Soul Story</span><span class="flip-tap">Tap to reveal</span></div>
+            <div class="flip-back"><p class="flip-def">The truth only you can tell. Not your r&eacute;sum&eacute;. Not your highlight reel. The real thing underneath.</p></div>
+          </div>
+        </button>
+        <button class="flip-card" data-flip aria-pressed="false">
+          <div class="flip-inner">
+            <div class="flip-front"><span class="flip-word">Truth</span><span class="flip-tap">Tap to reveal</span></div>
+            <div class="flip-back"><p class="flip-def">What you know in your body before you have the language for it.</p></div>
+          </div>
+        </button>
+        <button class="flip-card" data-flip aria-pressed="false">
+          <div class="flip-inner">
+            <div class="flip-front"><span class="flip-word">Voice</span><span class="flip-tap">Tap to reveal</span></div>
+            <div class="flip-back"><p class="flip-def">Not just the sound. Your full creative, lived presence: found, used, trusted.</p></div>
+          </div>
+        </button>
+        <button class="flip-card" data-flip aria-pressed="false">
+          <div class="flip-inner">
+            <div class="flip-front"><span class="flip-word">Presence</span><span class="flip-tap">Tap to reveal</span></div>
+            <div class="flip-back"><p class="flip-def">Being fully in the moment, not performing it. The opposite of rehearsing your life.</p></div>
+          </div>
+        </button>
+        <button class="flip-card" data-flip aria-pressed="false">
+          <div class="flip-inner">
+            <div class="flip-front"><span class="flip-word">Self-Trust</span><span class="flip-tap">Tap to reveal</span></div>
+            <div class="flip-back"><p class="flip-def">The foundation of everything else. When you trust yourself, you stop waiting for permission.</p></div>
+          </div>
+        </button>
+        <button class="flip-card" data-flip aria-pressed="false">
+          <div class="flip-inner">
+            <div class="flip-front"><span class="flip-word">Becoming</span><span class="flip-tap">Tap to reveal</span></div>
+            <div class="flip-back"><p class="flip-def">Not arriving somewhere new. Returning to what was always true.</p></div>
+          </div>
+        </button>
+        <button class="flip-card" data-flip aria-pressed="false">
+          <div class="flip-inner">
+            <div class="flip-front"><span class="flip-word">Belonging</span><span class="flip-tap">Tap to reveal</span></div>
+            <div class="flip-back"><p class="flip-def">Not fitting in. The felt sense of being exactly right, exactly as you are.</p></div>
+          </div>
+        </button>
+        <button class="flip-card" data-flip aria-pressed="false">
+          <div class="flip-inner">
+            <div class="flip-front"><span class="flip-word">Reinvention</span><span class="flip-tap">Tap to reveal</span></div>
+            <div class="flip-back"><p class="flip-def">Not starting over. Remembering what was always there, and choosing to live from it, now.</p></div>
+          </div>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- IV. THE QUIET CORRECTION (toggle switches) -->
+  <section class="block" id="correction">
+    <div class="block-inner reveal-on-scroll">
+      <p class="eyebrow">IV. Three Small Shifts</p>
+      <h2 class="section-title">From This. To This.</h2>
+      <p class="section-sub">Flip each switch to feel the shift, not just read it.</p>
+
+      <div class="switch-row">
+        <label class="switch"><input type="checkbox" data-toggle><span class="switch-track"><span class="switch-thumb"></span></span></label>
+        <div class="switch-body">
+          <div class="switch-labels"><span class="old-word">Performance</span><span class="switch-arrow">&rarr;</span><span class="new-word">Presence</span></div>
+          <p class="switch-desc" data-default="Flip it to see the shift." data-real="Stop performing for the room. Arrive in it.">Flip it to see the shift.</p>
+        </div>
+      </div>
+      <div class="switch-row">
+        <label class="switch"><input type="checkbox" data-toggle><span class="switch-track"><span class="switch-thumb"></span></span></label>
+        <div class="switch-body">
+          <div class="switch-labels"><span class="old-word">Perfection</span><span class="switch-arrow">&rarr;</span><span class="new-word">Expression</span></div>
+          <p class="switch-desc" data-default="Flip it to see the shift." data-real="Perfection is what stops the work from being shared. Expression is the act of sharing it from your heart.">Flip it to see the shift.</p>
+        </div>
+      </div>
+      <div class="switch-row">
+        <label class="switch"><input type="checkbox" data-toggle><span class="switch-track"><span class="switch-thumb"></span></span></label>
+        <div class="switch-body">
+          <div class="switch-labels"><span class="old-word">Permission</span><span class="switch-arrow">&rarr;</span><span class="new-word">Self-Trust</span></div>
+          <p class="switch-desc" data-default="Flip it to see the shift." data-real="Stop waiting for someone to tell you it's allowed. The impulse is enough.">Flip it to see the shift.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- V. THE BRIDGE (stepper) -->
+  <section class="block" id="bridge">
+    <div class="block-inner reveal-on-scroll">
+      <p class="eyebrow">V. The Bridge</p>
+      <h2 class="section-title">Where You Are. Where You're Headed.</h2>
+      <p class="section-sub">Six words for the road between them. Step through them one at a time.</p>
+
+      <div class="stepper-dots" id="stepperDots">
+        <button class="dot is-active" data-step="0">1</button>
+        <button class="dot" data-step="1">2</button>
+        <button class="dot" data-step="2">3</button>
+        <button class="dot" data-step="3">4</button>
+        <button class="dot" data-step="4">5</button>
+        <button class="dot" data-step="5">6</button>
+      </div>
+
+      <div class="stepper-panel" id="stepperPanel">
+        <span class="door-eyebrow">She knows this</span>
+        <p class="stepper-from" id="stepperFrom">Finding her voice.</p>
+        <div class="stepper-arrow-down">&darr;</div>
+        <span class="door-eyebrow" style="color:var(--oxblood)">She steps into</span>
+        <span class="door-word" id="stepperWord">Voice</span>
+        <p class="door-def" id="stepperDef">Not just the sound. Her full creative, lived presence: found, used, trusted.</p>
+      </div>
+
+      <div class="stepper-nav">
+        <button class="step-btn" id="stepPrev">&larr; Back</button>
+        <button class="step-btn" id="stepNext">Next &rarr;</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="invite">
+    <p class="pull-quote">"Sometimes life hands you seven doors all at once. You can't walk through all of them. There is one door with your name on it right now."</p>
+    <p class="cta-note">No program. No cost. No pressure. Just the room, and the women already in it.</p>
+    <a class="cta-btn" href="https://www.skool.com/her-voice-impacts-8772/about" data-cta>Walk Through The Door</a>
+  </section>
+
+  <footer>
+    <p class="foot-line">Keep this. Come back to it. The road has just begun.</p>
+    <p class="foot-brand">The Reinvention Collective by Daniela Ion</p>
+  </footer>
+
+<script>
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* scroll reveal */
+  var revealEls = document.querySelectorAll('.reveal-on-scroll, .door-step');
+  if(!reduceMotion && 'IntersectionObserver' in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){ entry.target.classList.add('is-visible'); io.unobserve(entry.target); }
+      });
+    }, { threshold: .15 });
+    revealEls.forEach(function(s){ io.observe(s); });
+  } else {
+    revealEls.forEach(function(s){ s.classList.add('is-visible'); });
+  }
+
+  /* I. SIGNS: doors */
+  var doors = document.querySelectorAll('[data-door]');
+  function setMarkerDone(doorEl, done){
+    var step = doorEl.closest('.door-step');
+    var marker = step.querySelector('[data-marker]');
+    if(done){ marker.classList.add('is-done'); } else { marker.classList.remove('is-done'); }
+  }
+  function toggleDoor(doorEl){
+    var wrap = doorEl.closest('.door-card');
+    var reveal = wrap.querySelector('[data-reveal]');
+    var isOpen = doorEl.getAttribute('aria-expanded') === 'true';
+    if(!isOpen){
+      doorEl.style.visibility = 'visible';
+      doorEl.classList.add('is-open');
+      doorEl.setAttribute('aria-expanded','true');
+      reveal.setAttribute('aria-hidden','false');
+      setMarkerDone(doorEl, true);
+      if(!reduceMotion){
+        var handler = function(){ doorEl.style.visibility = 'hidden'; doorEl.removeEventListener('transitionend', handler); };
+        doorEl.addEventListener('transitionend', handler);
+      } else { doorEl.style.visibility = 'hidden'; }
+    } else {
+      doorEl.style.visibility = 'visible';
+      doorEl.classList.remove('is-open');
+      doorEl.setAttribute('aria-expanded','false');
+      reveal.setAttribute('aria-hidden','true');
+      setMarkerDone(doorEl, false);
+    }
+  }
+  doors.forEach(function(d){ d.addEventListener('click', function(){ toggleDoor(d); }); });
+  document.querySelectorAll('[data-reveal]').forEach(function(r){
+    r.addEventListener('click', function(){ toggleDoor(r.closest('.door-card').querySelector('[data-door]')); });
+  });
+
+  /* II. SHIFT: accordion */
+  document.querySelectorAll('[data-acc]').forEach(function(header){
+    header.addEventListener('click', function(){
+      var row = header.closest('.acc-row');
+      var panel = row.querySelector('[data-acc-panel]');
+      var isOpen = header.getAttribute('aria-expanded') === 'true';
+      if(!isOpen){
+        header.setAttribute('aria-expanded','true');
+        header.querySelector('.acc-icon').textContent = '\u2212';
+        panel.style.maxHeight = panel.scrollHeight + 'px';
+      } else {
+        header.setAttribute('aria-expanded','false');
+        header.querySelector('.acc-icon').textContent = '+';
+        panel.style.maxHeight = '0px';
+      }
+    });
+  });
+
+  /* III. WORDS: flip cards */
+  document.querySelectorAll('[data-flip]').forEach(function(card){
+    card.addEventListener('click', function(){
+      var flipped = card.classList.toggle('is-flipped');
+      card.setAttribute('aria-pressed', flipped ? 'true' : 'false');
+    });
+  });
+
+  /* IV. CORRECTION: toggle switches */
+  document.querySelectorAll('[data-toggle]').forEach(function(toggle){
+    toggle.addEventListener('change', function(){
+      var row = toggle.closest('.switch-row');
+      var oldW = row.querySelector('.old-word');
+      var newW = row.querySelector('.new-word');
+      var desc = row.querySelector('.switch-desc');
+      if(toggle.checked){
+        oldW.classList.add('is-off');
+        newW.classList.add('is-on');
+        desc.textContent = desc.getAttribute('data-real');
+      } else {
+        oldW.classList.remove('is-off');
+        newW.classList.remove('is-on');
+        desc.textContent = desc.getAttribute('data-default');
+      }
+    });
+  });
+
+  /* V. BRIDGE: stepper */
+  var bridgeSteps = [
+    { from: 'Finding her voice.', word: 'Voice', def: "Not just the sound. Her full creative, lived presence: found, used, trusted." },
+    { from: 'Stopping the performance.', word: 'Presence', def: "Being fully in the moment, not performing it. The shift from doing to being." },
+    { from: 'Creating her work. Never quite finished. Never quite enough.', word: 'Expression', def: "Releasing the need for it to be flawless before it's shared. The act, not the polish." },
+    { from: 'Trusting herself. No more waiting for permission.', word: 'Self-Trust', def: "The foundation of everything else. When she trusts herself, she stops waiting." },
+    { from: 'Being part of something. Real conversations, real women.', word: 'Belonging', def: "Not fitting in. The felt sense of being exactly right, exactly as she is." },
+    { from: 'Making a difference. Sharing her story. Influencing others.', word: 'Reinvention', def: "Not starting over. Remembering what was always there, and choosing to live from it, now." }
+  ];
+  var bridgeIndex = 0;
+  var dots = document.querySelectorAll('#stepperDots .dot');
+  var panel = document.getElementById('stepperPanel');
+  var fromEl = document.getElementById('stepperFrom');
+  var wordEl = document.getElementById('stepperWord');
+  var defEl = document.getElementById('stepperDef');
+  var prevBtn = document.getElementById('stepPrev');
+  var nextBtn = document.getElementById('stepNext');
+
+  function renderStep(i){
+    bridgeIndex = i;
+    var data = bridgeSteps[i];
+    function applyContent(){
+      fromEl.textContent = data.from;
+      wordEl.textContent = data.word;
+      defEl.textContent = data.def;
+      panel.classList.remove('is-fading');
+    }
+    if(reduceMotion){ applyContent(); }
+    else { panel.classList.add('is-fading'); setTimeout(applyContent, 200); }
+    dots.forEach(function(d){
+      var di = parseInt(d.getAttribute('data-step'), 10);
+      d.classList.toggle('is-active', di === i);
+      if(di === i){ d.classList.add('is-seen'); }
+    });
+    prevBtn.disabled = (i === 0);
+    nextBtn.disabled = (i === bridgeSteps.length - 1);
+  }
+  dots.forEach(function(d){ d.addEventListener('click', function(){ renderStep(parseInt(d.getAttribute('data-step'),10)); }); });
+  prevBtn.addEventListener('click', function(){ if(bridgeIndex > 0){ renderStep(bridgeIndex - 1); } });
+  nextBtn.addEventListener('click', function(){ if(bridgeIndex < bridgeSteps.length - 1){ renderStep(bridgeIndex + 1); } });
+  renderStep(0);
+</script>
+
+</body>
+</html>
